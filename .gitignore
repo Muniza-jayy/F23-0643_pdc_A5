@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# MPI build output
+mpi/bin/
+*.o
+*.dSYM/
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
