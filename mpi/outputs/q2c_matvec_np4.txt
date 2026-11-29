@@ -1,10 +1,10 @@
 $ mpirun -np 4 bin/q2c_matvec
-Process 0: computed rows 0..1
-Process 2: computed rows 4..5
-Process 3: computed rows 6..7
-Process 1: computed rows 2..3
-------------------------------------------
 p = 4, M = 8, rows per process = 2
+  Process 0: computed rows 0..1
+  Process 1: computed rows 2..3
+  Process 2: computed rows 4..5
+  Process 3: computed rows 6..7
+------------------------------------------
   i |  y_parallel |  y_serial
   0 |       168.0 |     168.0
   1 |       204.0 |     204.0

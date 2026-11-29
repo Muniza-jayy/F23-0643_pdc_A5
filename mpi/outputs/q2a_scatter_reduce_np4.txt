@@ -1,12 +1,12 @@
 $ mpirun -np 4 bin/q2a_scatter_reduce
+Process 0: summed 250000 elements, local_sum = 31250125000
 Process 1: summed 250000 elements, local_sum = 93750125000
 Process 2: summed 250000 elements, local_sum = 156250125000
 Process 3: summed 250000 elements, local_sum = 218750125000
-Process 0: summed 250000 elements, local_sum = 31250125000
 ----------------------------------------------
 p = 4, N = 1000000, chunk = 250000
 Global sum  = 500000500000
 Expected    = 500000500000  (N*(N+1)/2)
 Result      : PASS
-Elapsed time (Scatter + local sum + Reduce): 0.001527 s
+Elapsed time (Scatter + local sum + Reduce): 0.000725 s
 

@@ -93,13 +93,24 @@ int main(int argc, char *argv[])
     /* MPI_Wtime: end of the parallel section. */
     double elapsed = MPI_Wtime() - t0;
 
-    /* Every rank reports its partial sum (line order may vary by rank). */
-    printf("Process %d: summed %d elements, local_sum = %lld\n", rank,
-           chunk + (rank == 0 ? leftover : 0), local_sum);
-    fflush(stdout);
+    /* MPI_Gather (reporting only): collect every rank's local_sum at root
+     * so root can print them in rank order. Output written by different
+     * ranks is not ordered by MPI, so printing from each rank would mix
+     * lines into root's summary. */
+    long long *partials = NULL;
+    if (rank == 0) {
+        partials = malloc(p * sizeof(long long));
+        if (!partials) MPI_Abort(MPI_COMM_WORLD, EXIT_FAILURE);
+    }
+    MPI_CHECK(MPI_Gather(&local_sum, 1, MPI_LONG_LONG, partials, 1,
+                         MPI_LONG_LONG, 0, MPI_COMM_WORLD));
 
-    /* MPI_Barrier: let the per-rank lines flush before root's summary. */
-    MPI_CHECK(MPI_Barrier(MPI_COMM_WORLD));
+    if (rank == 0) {
+        for (int r = 0; r < p; r++)
+            printf("Process %d: summed %d elements, local_sum = %lld\n", r,
+                   chunk + (r == 0 ? leftover : 0), partials[r]);
+        free(partials);
+    }
 
     if (rank == 0) {
         long long expected = (long long)N * (N + 1) / 2;

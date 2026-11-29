@@ -81,17 +81,10 @@ int main(int argc, char *argv[])
             s += local_A[r * M + j] * x[j];
         local_y[r] = s;
     }
-    printf("Process %d: computed rows %d..%d\n", rank, rank * rows,
-           (rank + 1) * rows - 1);
-    fflush(stdout);
-
     /* MPI_Gather: each rank sends its 'rows' results; root stores them in
      * rank order, which is exactly the row order of y. */
     MPI_CHECK(MPI_Gather(local_y, rows, MPI_DOUBLE, y, rows, MPI_DOUBLE, 0,
                          MPI_COMM_WORLD));
-
-    /* MPI_Barrier: let per-rank lines flush before the summary. */
-    MPI_CHECK(MPI_Barrier(MPI_COMM_WORLD));
 
     if (rank == 0) {
         double y_serial[M];
@@ -104,8 +97,13 @@ int main(int argc, char *argv[])
             if (y_serial[i] != y[i]) /* exact: all values are small ints */
                 ok = 0;
         }
-        printf("------------------------------------------\n");
+        /* Root prints the row ownership itself: printing from every rank
+         * would interleave with this table (MPI does not order stdout). */
         printf("p = %d, M = %d, rows per process = %d\n", p, M, rows);
+        for (int r = 0; r < p; r++)
+            printf("  Process %d: computed rows %d..%d\n", r, r * rows,
+                   (r + 1) * rows - 1);
+        printf("------------------------------------------\n");
         printf("  i |  y_parallel |  y_serial\n");
         for (int i = 0; i < M; i++)
             printf(" %2d | %11.1f | %9.1f\n", i, y[i], y_serial[i]);

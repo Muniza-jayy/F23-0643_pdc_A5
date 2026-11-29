@@ -5,5 +5,5 @@ p = 1, N = 1000000, chunk = 1000000
 Global sum  = 500000500000
 Expected    = 500000500000  (N*(N+1)/2)
 Result      : PASS
-Elapsed time (Scatter + local sum + Reduce): 0.000455 s
+Elapsed time (Scatter + local sum + Reduce): 0.000470 s
 

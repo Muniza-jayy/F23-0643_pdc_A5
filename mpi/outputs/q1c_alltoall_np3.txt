@@ -1,5 +1,5 @@
 $ mpirun -np 3 bin/q1c_alltoall
 Process 1: recv_buf[] = [1, 11, 21]  -> VERIFIED (recv_buf[i] == i*10 + rank)
-Process 2: recv_buf[] = [2, 12, 22]  -> VERIFIED (recv_buf[i] == i*10 + rank)
 Process 0: recv_buf[] = [0, 10, 20]  -> VERIFIED (recv_buf[i] == i*10 + rank)
+Process 2: recv_buf[] = [2, 12, 22]  -> VERIFIED (recv_buf[i] == i*10 + rank)
 
